@@ -1,0 +1,53 @@
+# Firmware
+
+## Software requirements (PC)
+
+| Item | Purpose |
+|------|--------|
+| [Arduino IDE](https://www.arduino.cc/en/software) 2.x (or 1.8.x) | Build and upload sketches over USB. |
+| **Arduino AVR Boards** (and optionally **SparkFun AVR Boards**) | *Tools → Board → Boards Manager* → install **Arduino AVR Boards**. For RedBoard: pick **SparkFun RedBoard** if you installed [SparkFun’s board package](https://learn.sparkfun.com/tutorials/redboard-hookup-guide/all), or **Arduino Uno** if you upload with the Uno profile (common and compatible for this sketch). |
+| USB data cable | Charge-only cables will not upload. |
+| USB serial driver (if needed) | RedBoards often use **FTDI** or **CP210x** depending on revision—install the driver your OS requests if no COM port appears. |
+
+## Board settings
+
+- **Board:** **SparkFun RedBoard** (recommended) or **Arduino Uno** (compatible)  
+- **Port:** the COM port assigned to the board  
+
+Record your IDE version here when locking a release:
+
+| Field | Example |
+|-------|---------|
+| Arduino IDE | _e.g. 2.3.4_ |
+
+## Libraries (Library Manager)
+
+Install via *Sketch → Include Library → Manage Libraries…*
+
+| Library | Author / note | Used by |
+|---------|----------------|---------|
+| **Adafruit SSD1306** | Adafruit | `fridge-monitor-proto` |
+| **Adafruit GFX Library** | Adafruit | dependency of SSD1306 |
+| **OneWire** | Paul Stoffregen et al. | `fridge-monitor-proto` |
+| **DallasTemperature** | Miles Burton et al. | `fridge-monitor-proto` |
+
+After installing, note versions for reproducibility:
+
+| Library | Version |
+|---------|---------|
+| Adafruit SSD1306 | _fill in_ |
+| Adafruit GFX | _fill in_ |
+| OneWire | _fill in_ |
+| DallasTemperature | _fill in_ |
+
+## Configuration
+
+`firmware/fridge-monitor-proto/config.h`:
+
+- `ONE_WIRE_BUS` — **digital pin number** for DS18B20 DQ (default **4** on the Digital header; **no `~`**). I2C is fixed by the core to **Analog In A4/A5** for `Wire` on this MCU—see [HARDWARE.md](HARDWARE.md).
+- `SCREEN_I2C_ADDRESS` — **0x3C** or **0x3D** (use i2c-scanner).
+- `SHOW_FAHRENHEIT` — set to `1` to show °F alongside °C on the display.
+
+## Opening sketches
+
+Use *File → Open* and select `fridge-monitor-proto.ino` or `i2c-scanner.ino` inside each sketch folder. Arduino IDE requires the `.ino` filename to match its parent folder name.
