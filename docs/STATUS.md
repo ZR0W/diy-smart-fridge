@@ -6,9 +6,10 @@ Update this file as you complete bring-up steps.
 
 | Step | Status | Notes |
 |------|--------|--------|
-| IDE + board + COM port working (e.g. Blink) | ☐ | |
+| IDE + board + COM port working | ☐ | Use `firmware/board-alive` (Serial + LED) or Blink |
 | I2C scanner finds OLED (note address: 0x3C vs 0x3D) | ☐ | Use `firmware/i2c-scanner` |
-| OLED shows static text | ☐ | |
+| OLED shows static text | ☐ | Use `firmware/oled-hello` |
+| OLED pattern self-test | ☐ | Use `firmware/oled-selftest` (invert, fill, lines) |
 | DS18B20 prints °C on Serial | ☐ | |
 | `fridge-monitor-proto` shows temp on OLED | ☐ | Match `SCREEN_I2C_ADDRESS` in `config.h` to scanner |
 

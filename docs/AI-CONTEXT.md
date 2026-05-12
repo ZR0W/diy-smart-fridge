@@ -25,6 +25,9 @@ Prototype a **SparkFun RedBoard** (Arduino-compatible) fridge temperature readou
 | Path | Role |
 |------|------|
 | [firmware/fridge-monitor-proto/](../firmware/fridge-monitor-proto/) | Main Phase 1 sketch. |
+| [firmware/oled-hello/](../firmware/oled-hello/) | OLED static hello; tries 0x3C / 0x3D. |
+| [firmware/oled-selftest/](../firmware/oled-selftest/) | OLED pattern cycle (invert, fill, lines, text) — functional test. |
+| [firmware/board-alive/](../firmware/board-alive/) | No wiring: Serial + LED blink sanity check. |
 | [firmware/i2c-scanner/](../firmware/i2c-scanner/) | I2C address bring-up only. |
 
 ## Libraries
@@ -38,3 +41,4 @@ Listed with install method in [FIRMWARE.md](FIRMWARE.md).
 | [STATUS.md](STATUS.md) | Living checklist, blockers. |
 | [HARDWARE.md](HARDWARE.md) | Pin map, BOM links. |
 | [FIRMWARE.md](FIRMWARE.md) | IDE, board package, libraries, software requirements. |
+| [VALIDATION.md](VALIDATION.md) | Helper sketch order for debugging display and I2C. |

@@ -7,7 +7,7 @@
  */
 #define ONE_WIRE_BUS 4
 
-/** Set to 0x3C or 0x3D after running firmware/i2c-scanner. */
+/** SSD1306 I2C *chip address* (0x3C or 0x3D — not a pin). SDA/SCL wires: Analog In A4 / A5. */
 #define SCREEN_I2C_ADDRESS 0x3C
 
 /** If 1, show Fahrenheit on second line; if 0, show status "OK". */

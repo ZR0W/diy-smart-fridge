@@ -26,10 +26,12 @@ Install via *Sketch → Include Library → Manage Libraries…*
 
 | Library | Author / note | Used by |
 |---------|----------------|---------|
-| **Adafruit SSD1306** | Adafruit | `fridge-monitor-proto` |
+| **Adafruit SSD1306** | Adafruit | `fridge-monitor-proto`, `oled-hello`, `oled-selftest` |
 | **Adafruit GFX Library** | Adafruit | dependency of SSD1306 |
 | **OneWire** | Paul Stoffregen et al. | `fridge-monitor-proto` |
 | **DallasTemperature** | Miles Burton et al. | `fridge-monitor-proto` |
+
+`board-alive` and `i2c-scanner` use only the Arduino core (no extra libraries).
 
 After installing, note versions for reproducibility:
 
@@ -48,6 +50,10 @@ After installing, note versions for reproducibility:
 - `SCREEN_I2C_ADDRESS` — **0x3C** or **0x3D** (use i2c-scanner).
 - `SHOW_FAHRENHEIT` — set to `1` to show °F alongside °C on the display.
 
+## Validation sketches
+
+Bring-up order and troubleshooting: [VALIDATION.md](VALIDATION.md). Sketches live under [firmware/](../firmware/) (`board-alive`, `i2c-scanner`, `oled-hello`, `fridge-monitor-proto`).
+
 ## Opening sketches
 
-Use *File → Open* and select `fridge-monitor-proto.ino` or `i2c-scanner.ino` inside each sketch folder. Arduino IDE requires the `.ino` filename to match its parent folder name.
+Use *File → Open* and select the `.ino` inside each sketch folder. Arduino IDE requires the `.ino` filename to match its parent folder name.

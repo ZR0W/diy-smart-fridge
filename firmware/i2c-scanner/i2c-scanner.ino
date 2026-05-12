@@ -7,10 +7,10 @@
 #include <Wire.h>
 
 void setup() {
-  Serial.println("start");
   Wire.begin();
   Serial.begin(115200);
-  delay(500);  // allow serial monitor to attach
+  delay(500);  // allow serial monitor to attach after reset
+  Serial.println(F("start"));
   Serial.println(F("I2C scanner"));
 }
 

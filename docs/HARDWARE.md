@@ -130,7 +130,7 @@ Many DS18B20 breakout boards include a **pull-up** on the data line. If yours is
 
 ## I2C address
 
-Run `firmware/i2c-scanner` and set `SCREEN_I2C_ADDRESS` in `firmware/fridge-monitor-proto/config.h` to **0x3C** or **0x3D** as reported.
+Run `firmware/i2c-scanner` and set `SCREEN_I2C_ADDRESS` in `firmware/fridge-monitor-proto/config.h` to **0x3C** or **0x3D** as reported. For a **display-only** check (no sensor), upload `firmware/oled-hello` — it tries both addresses and prints which worked on Serial (see [VALIDATION.md](VALIDATION.md)).
 
 ## Fridge deployment (later)
 
