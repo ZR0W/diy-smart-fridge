@@ -35,7 +35,42 @@ Power rails: **5V** and **GND** on the **POWER** header (same names on RedBoard 
 
 Match **silkscreen labels** on your modules (OLED pin order differs by manufacturer).
 
-### Block diagram
+**Diagrams:** [Mermaid](https://mermaid.js.org/) renders in GitHub, GitLab, many IDEs (including VS Code with a Mermaid preview), and Cursor. Below: a **top-down connection flow** (recommended for “what connects to what”), a **left-to-right pin block** view, then the **ASCII** sketch (unchanged).
+
+### Connection flow (Mermaid — hub and branches)
+
+```mermaid
+flowchart TB
+  subgraph redboard [SparkFun_RedBoard]
+    rb5[5V]
+    rbG[GND]
+    rbSDA[A4_I2C_SDA]
+    rbSCL[A5_I2C_SCL]
+    rbOW[D4_OneWire]
+  end
+  subgraph oledMod [OLED_SSD1306_I2C]
+    oV[VCC]
+    oG[GND]
+    oSDA[SDA]
+    oSCL[SCL]
+  end
+  subgraph dsMod [DS18B20_module]
+    dV[VCC]
+    dG[GND]
+    dQ[DQ]
+    probe[Probe]
+  end
+  rb5 -->|"power"| oV
+  rb5 -->|"power"| dV
+  rbG -->|"ground"| oG
+  rbG -->|"ground"| dG
+  rbSDA -->|"I2C"| oSDA
+  rbSCL -->|"I2C"| oSCL
+  rbOW -->|"OneWire"| dQ
+  dQ --> probe
+```
+
+### Component blocks — pins (Mermaid)
 
 ```mermaid
 flowchart LR
@@ -68,7 +103,7 @@ flowchart LR
   DQ --> probe
 ```
 
-### Wiring diagram (signal names)
+### Wiring diagram (ASCII)
 
 ```
                     SparkFun RedBoard (Uno-compatible)
@@ -131,6 +166,8 @@ Many DS18B20 breakout boards include a **pull-up** on the data line. If yours is
 ## I2C address
 
 Run `firmware/i2c-scanner` and set `SCREEN_I2C_ADDRESS` in `firmware/fridge-monitor-proto/config.h` to **0x3C** or **0x3D** as reported. For a **display-only** check (no sensor), upload `firmware/oled-hello` — it tries both addresses and prints which worked on Serial (see [VALIDATION.md](VALIDATION.md)).
+
+**Phase 2 (Nano ESP32):** same OLED rules; power from **3.3 V** only — see [HARDWARE_NANO_ESP32.md](HARDWARE_NANO_ESP32.md).
 
 ## Fridge deployment (later)
 

@@ -1,0 +1,7 @@
+# Secrets for Nano ESP32 (not committed)
+**/secrets.h
+
+# Python venv and logs
+pc_receiver/.venv/
+pc_receiver/readings.ndjson
+pc_receiver/__pycache__/

@@ -28,6 +28,20 @@ Upload **[firmware/oled-selftest](../firmware/oled-selftest/)** (same wiring as 
 - Every **2 seconds** the sketch switches patterns: border + text, **full screen white**, horizontal lines, **inverted** text, large **OK**, vertical bars.
 - Confirms pixels, `invertDisplay`, line drawing, and text sizes — closer to “full panel” confidence than **oled-hello** alone.
 
-## 5. Full prototype
+## 5. Full prototype (Phase 1 — RedBoard)
 
 Upload **[firmware/fridge-monitor-proto](../firmware/fridge-monitor-proto/)** with `SCREEN_I2C_ADDRESS` in `config.h` aligned to the address from step 2 or 3.
+
+---
+
+## Phase 2 — Nano ESP32 + Flask on PC
+
+Wiring and voltage: [HARDWARE_NANO_ESP32.md](HARDWARE_NANO_ESP32.md). PC setup: [PC_NETWORK_RELAY.md](PC_NETWORK_RELAY.md).
+
+1. Copy **[firmware/fridge-monitor-nano-esp32/secrets.h.example](../firmware/fridge-monitor-nano-esp32/secrets.h.example)** to **`secrets.h`** in the same folder. Set **WiFi** credentials and **PC IPv4** (`ipconfig`) and **FLASK_PORT** (default **5000**).
+2. On the PC, create the venv and run Flask per **[pc_receiver/README.md](../pc_receiver/README.md)** (`--host=0.0.0.0`).
+3. In a browser on the PC: `http://127.0.0.1:5000/health` should return JSON `{"ok":true}` (or similar).
+4. Upload **[firmware/fridge-monitor-nano-esp32](../firmware/fridge-monitor-nano-esp32/)** with board **Arduino Nano ESP32**. Open Serial **115200** — confirm WiFi IP and `POST ... -> 200`.
+5. Watch Flask terminal and **`pc_receiver/readings.ndjson`** for appended lines.
+
+If HTTP fails but WiFi works: firewall, wrong PC IP, Flask not bound to `0.0.0.0`, or wrong port.

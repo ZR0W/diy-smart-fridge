@@ -4,41 +4,54 @@ Read this file first when continuing work on this repository.
 
 ## Goal
 
-Prototype a **SparkFun RedBoard** (Arduino-compatible) fridge temperature readout: **DS18B20** → serial + **SSD1306 I2C OLED (128×32)**. Later phases may add WiFi (not implemented in current firmware).
+Fridge temperature readout: **DS18B20** + **SSD1306 I2C OLED (128×32)**.
+
+- **Phase 1:** **SparkFun RedBoard** (AVR) — local display only; [firmware/fridge-monitor-proto/](../firmware/fridge-monitor-proto/).
+- **Phase 2:** **Arduino Nano ESP32** — same sensors (3.3 V wiring); **HTTP POST** JSON to a **Flask** app on the LAN ([pc_receiver/](../pc_receiver/)); [firmware/fridge-monitor-nano-esp32/](../firmware/fridge-monitor-nano-esp32/).
 
 ## Current phase
 
-**Phase 1:** Breadboard prototype on SparkFun RedBoard. See [STATUS.md](STATUS.md) for checklist and last-known-good.
+Use [STATUS.md](STATUS.md) for checklist. Pick the doc row that matches your board:
+
+| Board | Hardware doc | Main firmware |
+|-------|----------------|---------------|
+| RedBoard / Uno-class | [HARDWARE.md](HARDWARE.md) | [fridge-monitor-proto](../firmware/fridge-monitor-proto/) |
+| Nano ESP32 | [HARDWARE_NANO_ESP32.md](HARDWARE_NANO_ESP32.md) | [fridge-monitor-nano-esp32](../firmware/fridge-monitor-nano-esp32/) |
 
 ## Hardware (do not assume)
 
 | Item | Detail |
 |------|--------|
-| MCU | SparkFun RedBoard (ATmega328P). **I2C:** **Analog In** holes **A4** (SDA) and **A5** (SCL). **OneWire:** **Digital** hole **4** (no `~`). Details: [HARDWARE.md](HARDWARE.md). |
-| OLED | 0.91" I2C, **128×32**, **SSD1306**, 3.3–5 V. ASIN [B0D2NMWYQP](https://www.amazon.com/dp/B0D2NMWYQP). |
-| Sensor | **DS18B20** module + probe (OneWire). ASIN [B09NVWNGLQ](https://www.amazon.com/dp/B09NVWNGLQ). Verify silkscreen; if not DS18B20, firmware and libraries change. |
-| I2C address | Often **0x3C**; some modules **0x3D**. Use [firmware/i2c-scanner](../firmware/i2c-scanner/) if the display is blank or garbage. |
-| OneWire data pin | Default: **digital pin 4** (not a PWM `~` pin) — `ONE_WIRE_BUS` in [config.h](../firmware/fridge-monitor-proto/config.h); [HARDWARE.md](HARDWARE.md) has schematics. |
+| Phase 1 MCU | SparkFun RedBoard (ATmega328P). I2C **Analog In A4/A5**; OneWire **digital 4**. [HARDWARE.md](HARDWARE.md). |
+| Phase 2 MCU | **Arduino Nano ESP32** — **3.3 V only** on GPIO; **no 5 V pin** for breadboard; OLED/sensor **VCC → 3.3 V**. I2C **A4/A5**; OneWire default **D4**. [HARDWARE_NANO_ESP32.md](HARDWARE_NANO_ESP32.md). |
+| OLED | 0.91" I2C **128×32** **SSD1306**. ASIN [B0D2NMWYQP](https://www.amazon.com/dp/B0D2NMWYQP). |
+| Sensor | **DS18B20** (OneWire). ASIN [B09NVWNGLQ](https://www.amazon.com/dp/B09NVWNGLQ). |
+| I2C address | Often **0x3C** or **0x3D** — [i2c-scanner](../firmware/i2c-scanner/) or [oled-hello](../firmware/oled-hello/). |
+| Phase 2 secrets | Copy [secrets.h.example](../firmware/fridge-monitor-nano-esp32/secrets.h.example) → `secrets.h` (gitignored). WiFi SSID/password + **PC IPv4** + Flask port. |
+| PC receiver | [pc_receiver/](../pc_receiver/) + [PC_NETWORK_RELAY.md](PC_NETWORK_RELAY.md) (venv, `0.0.0.0`, Windows firewall). |
 
 ## Firmware entry points
 
 | Path | Role |
 |------|------|
-| [firmware/fridge-monitor-proto/](../firmware/fridge-monitor-proto/) | Main Phase 1 sketch. |
+| [firmware/fridge-monitor-proto/](../firmware/fridge-monitor-proto/) | Phase 1 — AVR. |
+| [firmware/fridge-monitor-nano-esp32/](../firmware/fridge-monitor-nano-esp32/) | Phase 2 — WiFi + HTTP POST + OLED + sensor. |
 | [firmware/oled-hello/](../firmware/oled-hello/) | OLED static hello; tries 0x3C / 0x3D. |
-| [firmware/oled-selftest/](../firmware/oled-selftest/) | OLED pattern cycle (invert, fill, lines, text) — functional test. |
-| [firmware/board-alive/](../firmware/board-alive/) | No wiring: Serial + LED blink sanity check. |
-| [firmware/i2c-scanner/](../firmware/i2c-scanner/) | I2C address bring-up only. |
+| [firmware/oled-selftest/](../firmware/oled-selftest/) | OLED pattern cycle. |
+| [firmware/board-alive/](../firmware/board-alive/) | AVR Serial + LED (Phase 1 sanity). |
+| [firmware/i2c-scanner/](../firmware/i2c-scanner/) | I2C address scan. |
 
 ## Libraries
 
-Listed with install method in [FIRMWARE.md](FIRMWARE.md).
+[Phase 1 / AVR](FIRMWARE.md) vs Phase 2: add **Arduino Nano ESP32** board package; **WiFi** and **HTTPClient** are bundled with the ESP32 core. Same Adafruit SSD1306 / GFX, OneWire, DallasTemperature for the Nano sketch.
 
 ## Docs map
 
 | File | Purpose |
 |------|--------|
-| [STATUS.md](STATUS.md) | Living checklist, blockers. |
-| [HARDWARE.md](HARDWARE.md) | Pin map, BOM links. |
-| [FIRMWARE.md](FIRMWARE.md) | IDE, board package, libraries, software requirements. |
-| [VALIDATION.md](VALIDATION.md) | Helper sketch order for debugging display and I2C. |
+| [STATUS.md](STATUS.md) | Checklist. |
+| [HARDWARE.md](HARDWARE.md) | Phase 1 pins / BOM. |
+| [HARDWARE_NANO_ESP32.md](HARDWARE_NANO_ESP32.md) | Phase 2 pins / 3.3 V. |
+| [PC_NETWORK_RELAY.md](PC_NETWORK_RELAY.md) | Flask PC setup. |
+| [FIRMWARE.md](FIRMWARE.md) | IDE, libraries. |
+| [VALIDATION.md](VALIDATION.md) | Bring-up order. |

@@ -13,9 +13,15 @@ Update this file as you complete bring-up steps.
 | DS18B20 prints °C on Serial | ☐ | |
 | `fridge-monitor-proto` shows temp on OLED | ☐ | Match `SCREEN_I2C_ADDRESS` in `config.h` to scanner |
 
-## Phase 2 — WiFi / phone
+## Phase 2 — Nano ESP32 + Flask on PC
 
-Not started. Options: ESP32 migration, or RedBoard/AVR + WiFi module. See root [README.md](../README.md).
+| Step | Status | Notes |
+|------|--------|--------|
+| `secrets.h` from `secrets.h.example` (WiFi + PC IP + port) | ☐ | Never commit secrets |
+| PC: venv + `flask run --host=0.0.0.0` | ☐ | [pc_receiver/README.md](../pc_receiver/README.md) |
+| `GET /health` works in browser | ☐ | |
+| `fridge-monitor-nano-esp32` WiFi + OLED + HTTP 200 | ☐ | [VALIDATION.md](VALIDATION.md) Phase 2 |
+| `readings.ndjson` grows on PC | ☐ | `pc_receiver/readings.ndjson` (gitignored) |
 
 ## Last known good
 

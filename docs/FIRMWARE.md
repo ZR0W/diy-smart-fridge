@@ -6,7 +6,7 @@
 |------|--------|
 | [Arduino IDE](https://www.arduino.cc/en/software) 2.x (or 1.8.x) | Build and upload sketches over USB. |
 | **Arduino AVR Boards** (and optionally **SparkFun AVR Boards**) | *Tools → Board → Boards Manager* → install **Arduino AVR Boards**. For RedBoard: pick **SparkFun RedBoard** if you installed [SparkFun’s board package](https://learn.sparkfun.com/tutorials/redboard-hookup-guide/all), or **Arduino Uno** if you upload with the Uno profile (common and compatible for this sketch). |
-| USB data cable | Charge-only cables will not upload. |
+| [Python 3](https://www.python.org/downloads/) | Phase 2 only: run [pc_receiver/](../pc_receiver/) Flask app on Windows. |
 | USB serial driver (if needed) | RedBoards often use **FTDI** or **CP210x** depending on revision—install the driver your OS requests if no COM port appears. |
 
 ## Board settings
@@ -26,10 +26,10 @@ Install via *Sketch → Include Library → Manage Libraries…*
 
 | Library | Author / note | Used by |
 |---------|----------------|---------|
-| **Adafruit SSD1306** | Adafruit | `fridge-monitor-proto`, `oled-hello`, `oled-selftest` |
+| **Adafruit SSD1306** | Adafruit | `fridge-monitor-proto`, `fridge-monitor-nano-esp32`, `oled-hello`, `oled-selftest` |
 | **Adafruit GFX Library** | Adafruit | dependency of SSD1306 |
-| **OneWire** | Paul Stoffregen et al. | `fridge-monitor-proto` |
-| **DallasTemperature** | Miles Burton et al. | `fridge-monitor-proto` |
+| **OneWire** | Paul Stoffregen et al. | `fridge-monitor-proto`, `fridge-monitor-nano-esp32` |
+| **DallasTemperature** | Miles Burton et al. | `fridge-monitor-proto`, `fridge-monitor-nano-esp32` |
 
 `board-alive` and `i2c-scanner` use only the Arduino core (no extra libraries).
 
@@ -52,7 +52,20 @@ After installing, note versions for reproducibility:
 
 ## Validation sketches
 
-Bring-up order and troubleshooting: [VALIDATION.md](VALIDATION.md). Sketches live under [firmware/](../firmware/) (`board-alive`, `i2c-scanner`, `oled-hello`, `fridge-monitor-proto`).
+Bring-up order and troubleshooting: [VALIDATION.md](VALIDATION.md). Sketches live under [firmware/](../firmware/) (`board-alive`, `i2c-scanner`, `oled-hello`, `oled-selftest`, `fridge-monitor-proto`, `fridge-monitor-nano-esp32`).
+
+## Phase 2: Arduino Nano ESP32
+
+| Item | Purpose |
+|------|--------|
+| **Arduino Nano ESP32** board package | *Tools → Board → Boards Manager* → search **esp32** / **Arduino Nano ESP32** per [Arduino docs](https://docs.arduino.cc/hardware/nano-esp32). |
+| **Board:** *Arduino Nano ESP32* | Match **Pin numbering** setting to how you reference pins (Arduino vs GPIO). |
+| **WiFi**, **HTTPClient** | Included with ESP32 Arduino core (no separate install). |
+| **Adafruit SSD1306**, **Adafruit GFX**, **OneWire**, **DallasTemperature** | Same Library Manager installs as Phase 1. |
+
+**Secrets:** copy [firmware/fridge-monitor-nano-esp32/secrets.h.example](../firmware/fridge-monitor-nano-esp32/secrets.h.example) to `secrets.h` (gitignored). Never commit real WiFi passwords.
+
+**Nano ESP32 `config.h`:** `ONE_WIRE_BUS`, `SCREEN_I2C_ADDRESS`, `POST_INTERVAL_MS`, `FLASK_PATH` — see [firmware/fridge-monitor-nano-esp32/config.h](../firmware/fridge-monitor-nano-esp32/config.h).
 
 ## Opening sketches
 
