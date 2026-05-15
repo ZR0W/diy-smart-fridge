@@ -38,7 +38,18 @@ Upload **[firmware/fridge-monitor-proto](../firmware/fridge-monitor-proto/)** wi
 
 Wiring and voltage: [HARDWARE_NANO_ESP32.md](HARDWARE_NANO_ESP32.md). PC setup: [PC_NETWORK_RELAY.md](PC_NETWORK_RELAY.md).
 
-1. Copy **[firmware/fridge-monitor-nano-esp32/secrets.h.example](../firmware/fridge-monitor-nano-esp32/secrets.h.example)** to **`secrets.h`** in the same folder. Set **WiFi** credentials and **PC IPv4** (`ipconfig`) and **FLASK_PORT** (default **5000**).
+### A. WiFi + time ping (before OLED / fridge sketch)
+
+Validates PC Flask reachable from the board (same `secrets.h` pattern as the main Nano sketch).
+
+1. Copy **[firmware/nano-wifi-time-ping/secrets.h.example](../firmware/nano-wifi-time-ping/secrets.h.example)** to **`secrets.h`** in that folder (or reuse the same values as `fridge-monitor-nano-esp32/secrets.h`).
+2. Start Flask on the PC ([pc_receiver/README.md](../pc_receiver/README.md)), bound to **`0.0.0.0`**.
+3. Upload **[firmware/nano-wifi-time-ping](../firmware/nano-wifi-time-ping/)** to the **Nano ESP32**. Serial **115200** should show `POST .../timeping -> 200` about every **2 seconds**.
+4. Watch the Flask terminal for **`[timeping]`** lines and optional log **`pc_receiver/timepings.ndjson`** (gitignored).
+
+### B. Full fridge monitor on Nano
+
+1. Copy **[firmware/fridge-monitor-nano-esp32/secrets.h.example](../firmware/fridge-monitor-nano-esp32/secrets.h.example)** to **`secrets.h`** in that folder. Set **WiFi** credentials and **PC IPv4** (`ipconfig`) and **FLASK_PORT** (default **5000**).
 2. On the PC, create the venv and run Flask per **[pc_receiver/README.md](../pc_receiver/README.md)** (`--host=0.0.0.0`).
 3. In a browser on the PC: `http://127.0.0.1:5000/health` should return JSON `{"ok":true}` (or similar).
 4. Upload **[firmware/fridge-monitor-nano-esp32](../firmware/fridge-monitor-nano-esp32/)** with board **Arduino Nano ESP32**. Open Serial **115200** — confirm WiFi IP and `POST ... -> 200`.

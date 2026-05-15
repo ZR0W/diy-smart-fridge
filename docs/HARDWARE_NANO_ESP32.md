@@ -133,4 +133,7 @@ flowchart LR
 
 ## Firmware
 
-See [firmware/fridge-monitor-nano-esp32/](../firmware/fridge-monitor-nano-esp32/) and [docs/PC_NETWORK_RELAY.md](PC_NETWORK_RELAY.md).
+- **[firmware/fridge-monitor-nano-esp32/](../firmware/fridge-monitor-nano-esp32/)** — full Phase 2 fridge sketch.
+- **[firmware/nano-wifi-time-ping/](../firmware/nano-wifi-time-ping/)** — WiFi + HTTP validation only (no wiring to OLED/sensor).
+
+See [docs/PC_NETWORK_RELAY.md](PC_NETWORK_RELAY.md).

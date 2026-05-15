@@ -13,6 +13,12 @@ Arduino IDE: open the `.ino` inside each folder (folder name must match the sket
 | [fridge-monitor-proto](fridge-monitor-proto/) | Full Phase 1: DS18B20 + OLED (AVR / RedBoard). |
 | [fridge-monitor-nano-esp32](fridge-monitor-nano-esp32/) | Phase 2: DS18B20 + OLED + WiFi **HTTP POST** to PC Flask (`secrets.h` required). |
 
+### Nano ESP32 — WiFi / PC validation (no OLED)
+
+| Sketch | Purpose |
+|--------|--------|
+| [nano-wifi-time-ping](nano-wifi-time-ping/) | WiFi + NTP (UTC) + **POST /timeping** every **2 s** to Flask — confirms LAN, firewall, and HTTP path before running the full fridge sketch. |
+
 **PC (Phase 2):** [pc_receiver/](../pc_receiver/) — Flask app; see [../docs/PC_NETWORK_RELAY.md](../docs/PC_NETWORK_RELAY.md).
 
 See [../docs/VALIDATION.md](../docs/VALIDATION.md) for a short bring-up checklist.

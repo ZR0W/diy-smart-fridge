@@ -27,7 +27,7 @@ Use [STATUS.md](STATUS.md) for checklist. Pick the doc row that matches your boa
 | OLED | 0.91" I2C **128×32** **SSD1306**. ASIN [B0D2NMWYQP](https://www.amazon.com/dp/B0D2NMWYQP). |
 | Sensor | **DS18B20** (OneWire). ASIN [B09NVWNGLQ](https://www.amazon.com/dp/B09NVWNGLQ). |
 | I2C address | Often **0x3C** or **0x3D** — [i2c-scanner](../firmware/i2c-scanner/) or [oled-hello](../firmware/oled-hello/). |
-| Phase 2 secrets | Copy [secrets.h.example](../firmware/fridge-monitor-nano-esp32/secrets.h.example) → `secrets.h` (gitignored). WiFi SSID/password + **PC IPv4** + Flask port. |
+| Phase 2 secrets | Copy `secrets.h.example` → `secrets.h` in the sketch folder ([fridge-monitor-nano-esp32](../firmware/fridge-monitor-nano-esp32/) or [nano-wifi-time-ping](../firmware/nano-wifi-time-ping/)); gitignored. Same WiFi + PC IP + port for both. |
 | PC receiver | [pc_receiver/](../pc_receiver/) + [PC_NETWORK_RELAY.md](PC_NETWORK_RELAY.md) (venv, `0.0.0.0`, Windows firewall). |
 
 ## Firmware entry points
@@ -35,7 +35,8 @@ Use [STATUS.md](STATUS.md) for checklist. Pick the doc row that matches your boa
 | Path | Role |
 |------|------|
 | [firmware/fridge-monitor-proto/](../firmware/fridge-monitor-proto/) | Phase 1 — AVR. |
-| [firmware/fridge-monitor-nano-esp32/](../firmware/fridge-monitor-nano-esp32/) | Phase 2 — WiFi + HTTP POST + OLED + sensor. |
+| [firmware/nano-wifi-time-ping/](../firmware/nano-wifi-time-ping/) | Phase 2 validation: WiFi + NTP + **POST /timeping** every 2 s (no OLED/sensor). |
+| [firmware/fridge-monitor-nano-esp32/](../firmware/fridge-monitor-nano-esp32/) | Phase 2 — OLED + DS18B20 + **POST /reading**. |
 | [firmware/oled-hello/](../firmware/oled-hello/) | OLED static hello; tries 0x3C / 0x3D. |
 | [firmware/oled-selftest/](../firmware/oled-selftest/) | OLED pattern cycle. |
 | [firmware/board-alive/](../firmware/board-alive/) | AVR Serial + LED (Phase 1 sanity). |
@@ -43,7 +44,7 @@ Use [STATUS.md](STATUS.md) for checklist. Pick the doc row that matches your boa
 
 ## Libraries
 
-[Phase 1 / AVR](FIRMWARE.md) vs Phase 2: add **Arduino Nano ESP32** board package; **WiFi** and **HTTPClient** are bundled with the ESP32 core. Same Adafruit SSD1306 / GFX, OneWire, DallasTemperature for the Nano sketch.
+[Phase 1 / AVR](FIRMWARE.md) vs Phase 2: add **Arduino Nano ESP32** board package; **WiFi** and **HTTPClient** are bundled with the ESP32 core. **nano-wifi-time-ping** uses only the core (plus POSIX `time` via SNTP). Same Adafruit SSD1306 / GFX, OneWire, DallasTemperature for the full Nano fridge sketch.
 
 ## Docs map
 

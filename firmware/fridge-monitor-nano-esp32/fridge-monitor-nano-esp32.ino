@@ -1,7 +1,10 @@
 /**
  * Phase 2: Nano ESP32 — DS18B20 + SSD1306 OLED + WiFi HTTP POST to PC Flask app.
  * Board: Arduino Nano ESP32. Copy secrets.h.example -> secrets.h before upload.
- * Libraries: Adafruit SSD1306, Adafruit GFX, OneWire, DallasTemperature, WiFi, HTTPClient.
+ *
+ * WiFi + HTTPClient: built into the ESP32 Arduino core (Boards Manager), not
+ * separate Library Manager installs. Select Board "Arduino Nano ESP32" before compile.
+ * Libraries (Library Manager): Adafruit SSD1306, Adafruit GFX, OneWire, DallasTemperature.
  */
 
 #include "config.h"

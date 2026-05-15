@@ -4,4 +4,5 @@
 # Python venv and logs
 pc_receiver/.venv/
 pc_receiver/readings.ndjson
+pc_receiver/timepings.ndjson
 pc_receiver/__pycache__/

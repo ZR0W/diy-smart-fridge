@@ -52,7 +52,7 @@ After installing, note versions for reproducibility:
 
 ## Validation sketches
 
-Bring-up order and troubleshooting: [VALIDATION.md](VALIDATION.md). Sketches live under [firmware/](../firmware/) (`board-alive`, `i2c-scanner`, `oled-hello`, `oled-selftest`, `fridge-monitor-proto`, `fridge-monitor-nano-esp32`).
+Bring-up order and troubleshooting: [VALIDATION.md](VALIDATION.md). Sketches live under [firmware/](../firmware/) (`board-alive`, `i2c-scanner`, `oled-hello`, `oled-selftest`, `fridge-monitor-proto`, `nano-wifi-time-ping`, `fridge-monitor-nano-esp32`).
 
 ## Phase 2: Arduino Nano ESP32
 
@@ -60,10 +60,12 @@ Bring-up order and troubleshooting: [VALIDATION.md](VALIDATION.md). Sketches liv
 |------|--------|
 | **Arduino Nano ESP32** board package | *Tools → Board → Boards Manager* → search **esp32** / **Arduino Nano ESP32** per [Arduino docs](https://docs.arduino.cc/hardware/nano-esp32). |
 | **Board:** *Arduino Nano ESP32* | Match **Pin numbering** setting to how you reference pins (Arduino vs GPIO). |
-| **WiFi**, **HTTPClient** | Included with ESP32 Arduino core (no separate install). |
+| **WiFi**, **HTTPClient** | Built into the **esp32** Arduino core (install **Arduino Nano ESP32** / ESP32 boards via *Boards Manager*). **Not** in Library Manager under the name "HTTPClient". |
 | **Adafruit SSD1306**, **Adafruit GFX**, **OneWire**, **DallasTemperature** | Same Library Manager installs as Phase 1. |
 
-**Secrets:** copy [firmware/fridge-monitor-nano-esp32/secrets.h.example](../firmware/fridge-monitor-nano-esp32/secrets.h.example) to `secrets.h` (gitignored). Never commit real WiFi passwords.
+**If compile fails with `HTTPClient.h: No such file`:** *Tools → Board* is almost certainly still an **AVR** board (e.g. Uno / RedBoard). Switch to **Arduino Nano ESP32** and pick the correct USB port for that board.
+
+**Secrets:** copy [secrets.h.example](../firmware/fridge-monitor-nano-esp32/secrets.h.example) (or [nano-wifi-time-ping copy](../firmware/nano-wifi-time-ping/secrets.h.example)) to `secrets.h` in the sketch folder (gitignored). Never commit real WiFi passwords.
 
 **Nano ESP32 `config.h`:** `ONE_WIRE_BUS`, `SCREEN_I2C_ADDRESS`, `POST_INTERVAL_MS`, `FLASK_PATH` — see [firmware/fridge-monitor-nano-esp32/config.h](../firmware/fridge-monitor-nano-esp32/config.h).
 

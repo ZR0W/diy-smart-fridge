@@ -42,4 +42,4 @@ Full **connection schematics** (Phase 1): [docs/HARDWARE.md](docs/HARDWARE.md#sc
 
 ## Firmware
 
-Open in Arduino IDE: see [firmware/README.md](firmware/README.md). **Phase 1:** `firmware/fridge-monitor-proto/`. **Phase 2:** copy `secrets.h.example` → `secrets.h`, then `firmware/fridge-monitor-nano-esp32/`. **PC:** [pc_receiver/README.md](pc_receiver/README.md).
+Open in Arduino IDE: see [firmware/README.md](firmware/README.md). **Phase 1:** `firmware/fridge-monitor-proto/`. **Phase 2:** copy `secrets.h.example` → `secrets.h`, then `firmware/fridge-monitor-nano-esp32/`. **WiFi-only validation:** `firmware/nano-wifi-time-ping/` (POST `/timeping` every 2 s). **PC:** [pc_receiver/README.md](pc_receiver/README.md).
